@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #0b0d0f; color: white; font-family: sans-serif; margin: 0; padding: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .card { background: #1a1d23; border: 1.5px solid #d4af37; border-radius: 12px; overflow: hidden; position: relative; text-align: center; }
+        .card img { width: 100%; height: 140px; object-fit: cover; border-bottom: 2px solid #d4af37; }
+        .live { position: absolute; top: 8px; left: 8px; background: red; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .percent { color: #00ff88; font-size: 26px; font-weight: bold; margin: 8px 0; }
+        .bar-bg { background: #333; height: 10px; border-radius: 5px; margin: 0 10px 10px 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(to right, #ff4444, #00ff88); }
+        .name { color: #f1c40f; font-size: 11px; font-weight: bold; padding-bottom: 12px; display: block; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center; color:#d4af37; letter-spacing: 1px;">M7SPIN LIVE RTP</h2>
+    <div class="grid" id="box"></div>
+    <script>
+        const games = [
+            { n: "Fortune Gems", i: "https://raw.githubusercontent.com/tbnvb7rpxn-sys/My-rtp/main/1.png" },
+            { n: "Mahjong Ways 2", i: "https://raw.githubusercontent.com/tbnvb7rpxn-sys/My-rtp/main/2.png" }
+        ];
+        const container = document.getElementById('box');
+        for (let i = 0; i < 50; i++) {
+            let g = games[i % games.length];
+            let r = Math.floor(Math.random() * 22) + 78;
+            container.innerHTML += `
+                <div class="card">
+                    <div class="live">LIVE</div>
+                    <img src="https://via.placeholder.com/200x140/1a1d23/f1c40f?text=${g.n}">
+                    <div class="percent">${r}%</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width:${r}%"></div></div>
+                    <span class="name">${g.n}</span>
+                </div>`;
+        }
+    </script>
+</body>
+</html>
